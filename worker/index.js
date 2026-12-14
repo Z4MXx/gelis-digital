@@ -79,6 +79,8 @@ export default {
         response = await routes.guruListSiswa(request);
       } else if (path.match(/^\/api\/guru\/siswa\/[\w-]+$/) && request.method === 'GET') {
         response = await routes.guruDetailSiswa(request, path.split('/')[4]);
+      } else if (path.match(/^\/api\/guru\/siswa\/[\w-]+$/) && request.method === 'DELETE') {
+        response = await routes.guruHapusSiswa(request, path.split('/')[4]);
       } else if (path.match(/^\/api\/guru\/rangkuman\/[\w-]+\/nilai$/) && request.method === 'POST') {
         response = await routes.guruNilai(request, path.split('/')[4]);
       } else if (path === '/api/guru/rekap-tes' && request.method === 'GET') {
@@ -566,6 +568,19 @@ function getRoutes(db) {
       ).bind(id).all();
 
       return json({ ok: true, siswa, rangkuman: rangkuman.results });
+    },
+
+    async guruHapusSiswa(request, id) {
+      await requireGuru(request, db);
+      const siswa = await db.prepare(
+        'SELECT id, nama, kelas FROM profiles WHERE id = ? AND role = \'siswa\''
+      ).bind(id).first();
+      if (!siswa) throw new ApiError('Siswa tidak ditemukan.', 404);
+
+      // ON DELETE CASCADE otomatis menghapus buku, rangkuman, tes, dan sesi milik siswa
+      await db.prepare('DELETE FROM profiles WHERE id = ? AND role = \'siswa\'').bind(id).run();
+
+      return json({ ok: true, message: `Akun ${siswa.nama} berhasil dihapus.` });
     },
 
     async guruNilai(request, id) {

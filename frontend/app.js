@@ -1099,11 +1099,31 @@ async function renderGuruDetailSiswa(id) {
     $('#app').innerHTML = `
       <a href="#/guru/siswa" class="text-sm" style="color:var(--teal);font-weight:700">&larr; Kembali ke daftar</a>
       <div class="page-head">
-        <h1>${esc(siswa.nama)}</h1>
-        <p>Kelas ${esc(siswa.kelas)} &bullet; Absen ${esc(siswa.no_absen)}</p>
+        <div class="row-between">
+          <div>
+            <h1>${esc(siswa.nama)}</h1>
+            <p>Kelas ${esc(siswa.kelas)} &bullet; Absen ${esc(siswa.no_absen)}</p>
+          </div>
+          <button class="btn btn-sm btn-danger" id="btnHapusSiswa">&#128465; Hapus Akun</button>
+        </div>
       </div>
       ${listRangkuman}
     `;
+
+    // Hapus akun siswa
+    $('#btnHapusSiswa').onclick = () => {
+      konfirmasi(
+        `Yakin ingin menghapus akun "${siswa.nama}"? Semua buku, rangkuman, dan tes miliknya akan ikut terhapus. Tindakan ini tidak bisa dibatalkan.`,
+        async () => {
+          try {
+            const r = await api('/api/guru/siswa/' + id, { method: 'DELETE' });
+            toast(r.message || 'Akun dihapus', 'success');
+            location.hash = '#/guru/siswa';
+          } catch (err) { toast(err.message, 'error'); }
+        },
+        'Ya, hapus akun'
+      );
+    };
 
     // Handler tombol nilai
     $('#app').querySelectorAll('[data-nilai]').forEach((el) => {
