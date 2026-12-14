@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>GELIS Digital — SMP Negeri 1 Banjarnegara</title>
+  <link rel="icon" type="image/png" href="/logo-sekolah.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <img src="/logo-sekolah.png" alt="Logo Sekolah" class="header-logo" id="headerLogo" />
+      <div class="header-text">
+        <div class="header-title">GELIS Digital</div>
+        <div class="header-sub">SMP Negeri 1 Banjarnegara</div>
+      </div>
+      <button class="icon-btn" id="logoutBtn" title="Keluar" style="display:none">&#9096;</button>
+    </div>
+    <div class="header-accent"></div>
+  </header>
+
+  <!-- KONTEN -->
+  <main id="app"></main>
+
+  <!-- BOTTOM NAV SISWA -->
+  <nav class="bottom-nav" id="bottomNav" style="display:none">
+    <a href="#/beranda" data-nav="beranda">Beranda</a>
+    <a href="#/buku" data-nav="buku">Buku</a>
+    <a href="#/rangkum" data-nav="rangkum">Rangkum</a>
+    <a href="#/tes" data-nav="tes">Tes</a>
+    <a href="#/riwayat" data-nav="riwayat">Riwayat</a>
+  </nav>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modalClose" aria-label="Tutup">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

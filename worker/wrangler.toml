@@ -1,0 +1,9 @@
+name = "gelis-worker"
+main = "index.js"
+compatibility_date = "2024-11-01"
+
+# Isi database_id setelah `wrangler d1 create gelis-db`
+[[d1_databases]]
+binding = "DB"
+database_name = "gelis-db"
+database_id = "285492cd-c0c3-435a-bad7-11ce125c986f"
